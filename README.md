@@ -116,5 +116,4 @@ Backend Development
 ```bash
 bal run              # Run Ballerina service
 bal build            # Build the project
-bal test             # Run tests
 ```

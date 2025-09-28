@@ -27,10 +27,8 @@ function App() {
 
   const handleFindDeals = async () => {
     console.log("Find Deals button clicked!");
-    console.log("Find Deals button clicked!");
     setIsLoading(true);
     setShowResults(false);
-
 
     try {
       let productName = "";
@@ -70,6 +68,13 @@ function App() {
       } else {
         console.log("Not running in extension environment, cannot extract product name from URL.");
         throw new Error("Not running in extension environment");
+      }
+
+      // Prevent fetch if productName is empty or whitespace
+      if (!productName.trim()) {
+        setIsLoading(false);
+        setDebugMsg("No product name found to search.");
+        return;
       }
 
       setCurrentProduct(productName);

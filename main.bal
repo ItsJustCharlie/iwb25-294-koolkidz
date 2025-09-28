@@ -27,6 +27,10 @@ type SearchResponse record {
 }
 service / on new http:Listener(8080) {
 
+    resource function get .() returns string {
+        return "Backend is running. Use /search?q=... or /results?query=...";
+    }
+     
     resource function get search(string q = "laptop") returns SearchResponse|error {
         io:println("Search request for: " + q);
         
