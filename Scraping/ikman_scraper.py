@@ -167,24 +167,20 @@ def extract_ikman_product_fast(element):
                 # This allows users to find the specific product on ikman.lk
                 search_title = item_data['name'].replace(' ', '%20').replace('&', '%26')
                 item_data['url'] = f"https://ikman.lk/en/ads/sri-lanka?query={search_title}"
-                    
-        except Exception as e:
+        except Exception:
             pass
-            
-            # Additional fallback: try to find any href that contains meaningful content
-            if item_data['url'] == 'N/A':
-                try:
-                    all_links = element.find_elements(By.TAG_NAME, 'a')
-                    for link in all_links:
-                        href = link.get_attribute('href')
-                        if href and len(href) > 20:  # Reasonable URL length
-                            item_data['url'] = href
-                            break
-                except:
-                    pass
-                    
-        except:
-            pass
+
+        # Additional fallback: try to find any href that contains meaningful content
+        if item_data['url'] == 'N/A':
+            try:
+                all_links = element.find_elements(By.TAG_NAME, 'a')
+                for link in all_links:
+                    href = link.get_attribute('href')
+                    if href and len(href) > 20:  # Reasonable URL length
+                        item_data['url'] = href
+                        break
+            except Exception:
+                pass
         
         # Get image URL if available
         try:

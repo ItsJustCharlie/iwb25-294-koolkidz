@@ -1,4 +1,4 @@
-import './style.css'; 
+import './style.css';
 import muffinLogo from './assets/muffin_logo.png';
 import React, { useState, useEffect } from 'react';
 import OptionsPanel from './components/OptionsPanel';
@@ -22,8 +22,8 @@ function App() {
   const [debugMsg, setDebugMsg] = useState("");
 
   useEffect(() => {
-  console.log("script loaded");
-                    }, []);
+    console.log("script loaded");
+  }, []);
 
   const handleFindDeals = async () => {
     console.log("Find Deals button clicked!");
@@ -117,13 +117,17 @@ function App() {
   };
 
   const sortedDeals = [...deals].sort((a, b) => {
-    return sortBy === "sales" ? b.sales - a.sales : a.price - b.price;
+    if (sortBy === "price") {
+      return a.price - b.price; // Lowest price first
+    }
+    // Default: sort by price ascending (best deals first)
+    return a.price - b.price;
   });
 
   return (
     <div className={`app-container ${isLoading ? 'loading-state' : ''}`}>
       <div className={`card ${isLoading ? 'loading-card' : ''}`}>
-        <div style={{color: 'red', fontSize: '0.9em', marginBottom: 8}}>{debugMsg}</div>
+        <div style={{ color: 'red', fontSize: '0.9em', marginBottom: 8 }}>{debugMsg}</div>
         {!isLoading ? (
           <>
             {!showResults && (
@@ -135,7 +139,7 @@ function App() {
                 <button className="find-button" onClick={handleFindDeals}>
                   Find Deals
                 </button>
-                <br/>
+                <br />
                 <button
                   className="options-link"
                   onClick={() => setShowOptions(!showOptions)}

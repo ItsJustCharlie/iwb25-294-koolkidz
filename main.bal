@@ -109,12 +109,16 @@ service / on new http:Listener(8080) {
                         json priceJson = item["price"];
                         if priceJson is string {
                             string priceStr = priceJson;
-                            // Parse price by extracting numbers from strings like "Rs. 207,254"
+                            // Parse price by extracting numbers and decimal point from strings like "Rs. 207,254" or "රු5,219.10"
                             string numericStr = "";
+                            boolean hasDecimal = false;
                             foreach int i in 0 ..< priceStr.length() {
                                 string char = priceStr.substring(i, i + 1);
                                 if char >= "0" && char <= "9" {
                                     numericStr = numericStr + char;
+                                } else if char == "." && !hasDecimal {
+                                    numericStr = numericStr + char;
+                                    hasDecimal = true;
                                 }
                             }
                             
@@ -247,12 +251,16 @@ service / on new http:Listener(8080) {
                         json priceJson = item["price"];
                         if priceJson is string {
                             string priceStr = priceJson;
-                            // Parse price by extracting numbers
+                            // Parse price by extracting numbers and decimal point from strings like "Rs. 207,254" or "රු5,219.10"
                             string numericStr = "";
+                            boolean hasDecimal = false;
                             foreach int i in 0 ..< priceStr.length() {
                                 string char = priceStr.substring(i, i + 1);
                                 if char >= "0" && char <= "9" {
                                     numericStr = numericStr + char;
+                                } else if char == "." && !hasDecimal {
+                                    numericStr = numericStr + char;
+                                    hasDecimal = true;
                                 }
                             }
                             

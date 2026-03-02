@@ -1,16 +1,29 @@
-function DealCard({ deal }) {
+function DealCard({ deal, rank }) {
   // Ensure price is a number for display
-  const price = typeof deal.price === 'string' ? 
-    parseFloat(deal.price.replace(/[Rs\.,]/g, '') || '0') : 
+  const price = typeof deal.price === 'string' ?
+    parseFloat(deal.price.replace(/[Rs\.,]/g, '') || '0') :
     deal.price;
-  
+
+  const rankInfo = {
+    0: { label: '🥇 Best Deal', className: 'rank-gold' },
+    1: { label: '🥈 Great Deal', className: 'rank-silver' },
+    2: { label: '🥉 Good Deal', className: 'rank-bronze' },
+  };
+
+  const currentRank = rankInfo[rank] || null;
+
   return (
-    <div className="deal-card">
+    <div className={`deal-card ${currentRank ? currentRank.className : ''}`}>
+      {currentRank && (
+        <div className={`rank-badge ${currentRank.className}`}>
+          {currentRank.label}
+        </div>
+      )}
       <div className="deal-image-container">
         {deal.image && deal.image !== "" ? (
-          <img 
-            src={deal.image} 
-            alt={deal.name || deal.site} 
+          <img
+            src={deal.image}
+            alt={deal.name || deal.site}
             className="deal-image"
             onError={(e) => {
               e.target.style.display = 'none';
@@ -18,7 +31,7 @@ function DealCard({ deal }) {
             }}
           />
         ) : null}
-        <div className="deal-image-placeholder" style={{display: deal.image && deal.image !== "" ? 'none' : 'flex'}}>
+        <div className="deal-image-placeholder" style={{ display: deal.image && deal.image !== "" ? 'none' : 'flex' }}>
           <span>{deal.site.charAt(0)}</span>
         </div>
       </div>
@@ -33,14 +46,14 @@ function DealCard({ deal }) {
             <span className="stat-value">Rs. {price.toLocaleString()}</span>
           </div>
           <div className="deal-stat">
-            <span className="stat-label">Sales</span>
-            <span className="stat-value">{deal.sales}+</span>
+            <span className="stat-label">Status</span>
+            <span className="stat-value">{deal.sales}</span>
           </div>
         </div>
-        <a 
-          href={deal.link || "#"} 
+        <a
+          href={deal.link || "#"}
           className="deal-link"
-          target="_blank" 
+          target="_blank"
           rel="noopener noreferrer"
         >
           View Deal →
